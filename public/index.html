@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My DevOps Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <!-- ✏️ EDIT: nijer nam / project title -->
+    <h1>🚀 My DevOps Project</h1>
+    <p class="tagline">Node.js • Docker • GitHub Actions • Self-Hosted Runner</p>
+    <!-- version badge: deploy er por auto change hoy -->
+    <span class="badge" id="version-badge">v...</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>📦 Live Deployment Info</h2>
+      <p class="muted">Ei data server theke live ashe (<code>/api/info</code>)</p>
+      <ul id="info-list"><li>Loading...</li></ul>
+    </section>
+
+    <section class="card">
+      <h2>🔄 CI/CD Pipeline</h2>
+      <!-- ✏️ EDIT: step gulo nijer moto change koro -->
+      <ol class="steps">
+        <li>Code push to GitHub</li>
+        <li>GitHub Actions trigger</li>
+        <li>Self-hosted runner (Linux / Windows) picks the job</li>
+        <li>Docker image build</li>
+        <li>Container deploy on VM</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>👨‍💻 About Me</h2>
+      <!-- ✏️ EDIT: nijer details -->
+      <p>Hi, ami <strong>Your Name</strong>. Ami DevOps shikhchi ebong ei project e CI/CD pipeline baniyechi.</p>
+    </section>
+  </main>
+
+  <footer>Built with ❤️ | <span id="env-badge"></span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

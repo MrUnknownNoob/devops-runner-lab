@@ -1,0 +1,15 @@
+services:
+  web:
+    image: devops-demo:latest
+    container_name: devops-demo
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-1.0.0}
+        GIT_SHA: ${GIT_SHA:-local}
+    ports:
+      - "${HOST_PORT:-8080}:3000"
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DEPLOYED_BY: ${DEPLOYED_BY:-manual}
+    restart: unless-stopped

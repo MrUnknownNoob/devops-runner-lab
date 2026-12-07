@@ -1,0 +1,15 @@
+# Windows e GitHub self-hosted runner setup guide (PowerShell as Administrator)
+
+Write-Host "==> 1. Docker Desktop install koro (Linux containers mode): https://www.docker.com/products/docker-desktop"
+Write-Host ""
+Write-Host "==> 2. GitHub repo -> Settings -> Actions -> Runners -> New self-hosted runner -> Windows"
+Write-Host "    Okhane jei commands dibe seigulo chalao. Example:"
+Write-Host ""
+Write-Host "    mkdir C:\actions-runner; cd C:\actions-runner"
+Write-Host "    Invoke-WebRequest -Uri <URL-from-github> -OutFile runner.zip"
+Write-Host "    Add-Type -AssemblyName System.IO.Compression.FileSystem"
+Write-Host "    [System.IO.Compression.ZipFile]::ExtractToDirectory(""$PWD\runner.zip"", ""$PWD"")"
+Write-Host "    .\config.cmd --url https://github.com/<USER>/<REPO> --token <TOKEN> --labels windows"
+Write-Host ""
+Write-Host "==> 3. config.cmd er somoy 'Run as service? Y' dao"
+Write-Host "    ba: .\svc.cmd install ; .\svc.cmd start"
