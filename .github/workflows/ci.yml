@@ -1,0 +1,39 @@
+
+name: My First Self Hosted CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: [self-hosted, linux, x64]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Show Linux Information
+        run: |
+          echo "Hello from GitHub Actions!"
+          echo "Runner hostname:"
+          hostname
+          echo "Operating System:"
+          uname -a
+
+      - name: Check Git
+        run: git --version
+
+      - name: Run Test
+        run: |
+          echo "CI Pipeline is running successfully!"
+          test -f README.md
+
+      - name: Pipeline Completed
+        run: echo "Congratulations! Your self-hosted runner works!"
